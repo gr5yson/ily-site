@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ily — come in from the cold</title>
+<meta name="description" content="Come in from the cold. Join the ily Discord server.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://ily.is-a.dev/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ily — come in from the cold">
+<meta property="og:description" content="A lamp left on in the snow. Join the server.">
+<meta property="og:url" content="https://ily.is-a.dev/">
+<meta property="og:image" content="https://ily.is-a.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,500..800,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- the night: sky, stars, ridges, houses, snowfield (drawn by app.js) -->
+<svg id="world" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+<!-- ───────── main page ───────── -->
+<main id="main" class="scene" aria-hidden="true">
+  <div class="copy">
+    <h1 class="lit" style="--d:.9s">ily</h1>
+    <p class="tag lit" style="--d:1.5s">come in from the cold.</p>
+    <a class="btn lit" style="--d:1.9s" href="https://discord.gg/x2KWxr76WK" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A16.5 16.5 0 0 0 15.5 4l-.2.4a15 15 0 0 1 3.7 1.8 13.7 13.7 0 0 0-13.9 0A15 15 0 0 1 8.8 4.4L8.5 4a16.5 16.5 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.8a16.6 16.6 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 10.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.4-.7-8.2-3.1-11.5ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+      Join the server
+    </a>
+    <p class="meta lit" style="--d:2.3s">
+      <span id="presence" hidden><i class="dot"></i><span id="presenceText"></span></span>
+      <a class="invite" href="https://discord.gg/x2KWxr76WK" target="_blank" rel="noopener">discord.gg/x2KWxr76WK</a>
+    </p>
+  </div>
+
+  <div class="lamp" id="lamp">
+    <div class="glow" id="glow"></div>
+    <div class="cone"></div>
+    <svg viewBox="0 0 160 520" class="post" role="img" aria-label="A street lamp glowing in the snow">
+      <defs>
+        <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2f2c"/><stop offset=".25" stop-color="#1b2036"/><stop offset="1" stop-color="#0a0e1d"/>
+        </linearGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffc46b" stop-opacity=".0"/><stop offset=".5" stop-color="#ffc46b" stop-opacity=".0"/><stop offset="1" stop-color="#ffc46b" stop-opacity=".0"/>
+        </linearGradient>
+        <radialGradient id="flame" cx=".5" cy=".55" r=".6">
+          <stop offset="0" stop-color="#fffbe9"/><stop offset=".35" stop-color="#ffe29a"/><stop offset="1" stop-color="#ff9f43"/>
+        </radialGradient>
+        <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <!-- base -->
+      <path d="M66 514c0-10 5-14 8-22l-2-26h16l-2 26c3 8 8 12 8 22z" fill="url(#iron)"/>
+      <rect x="62" y="508" width="36" height="8" rx="2" fill="#0a0e1d"/>
+      <rect x="68" y="460" width="24" height="7" rx="2" fill="#141a2e"/>
+      <!-- post -->
+      <rect x="74" y="150" width="12" height="320" fill="url(#iron)"/>
+      <rect x="71" y="300" width="18" height="6" rx="2" fill="#141a2e"/>
+      <rect x="71" y="312" width="18" height="4" rx="2" fill="#141a2e"/>
+      <rect x="70" y="196" width="20" height="7" rx="2" fill="#1b2036"/>
+      <!-- scrolls -->
+      <path d="M74 232c-18 2-30-8-32-24M86 232c18 2 30-8 32-24" fill="none" stroke="#141a2e" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="42" cy="208" r="4" fill="none" stroke="#141a2e" stroke-width="2.6"/><circle cx="118" cy="208" r="4" fill="none" stroke="#141a2e" stroke-width="2.6"/>
+      <!-- lantern -->
+      <path d="M62 128h36l-4 22H66z" fill="#141a2e"/>
+      <path d="M64 126h32" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>
+      <path d="M54 52h52l-6 74H60z" fill="#1a1411"/>
+      <g id="flameGroup">
+        <path d="M54 52h52l-6 74H60z" fill="#ffb457" opacity=".35" filter="url(#soft)"/>
+        <path d="M57 55h46l-5 68H62z" fill="url(#flame)"/>
+        <ellipse cx="80" cy="88" rx="14" ry="22" fill="#fffdf2" opacity=".85" filter="url(#soft)"/>
+      </g>
+      <path d="M54 52 60 126M106 52 100 126M80 52v74" stroke="#120e0c" stroke-width="2.6"/>
+      <path d="M44 52c10-3 22-22 36-34 14 12 26 31 36 34z" fill="#171c30"/>
+      <path d="M44 52c10-3 22-22 36-34" fill="none" stroke="#ffc46b" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M52 40c8-8 17-10 28-9 11-1 20 1 28 9-9-3-18-3-28-3s-19 0-28 3z" fill="#e8f1ff" opacity=".9"/>
+      <rect x="77" y="8" width="6" height="8" rx="2" fill="#171c30"/><circle cx="80" cy="7" r="3.4" fill="#171c30"/>
+    </svg>
+  </div>
+
+  <button class="snd" id="snd" type="button" aria-label="Mute music" aria-pressed="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+  </button>
+  <p class="home">ily.is-a.dev</p>
+</main>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ───────── intro ───────── -->
+<div id="intro" class="scene" role="button" tabindex="0" aria-label="Skip the intro, or enter once the connection is secure">
+  <canvas id="map" aria-hidden="true"></canvas><canvas id="map2" aria-hidden="true"></canvas>
+  <svg id="route" viewBox="0 0 400 400" aria-hidden="true">
+    <path id="rp" pathLength="1" d="M200 200 C 235 235, 255 265, 290 272 S 340 272, 360 285"/>
+    <circle cx="200" cy="200" r="5"/><circle cx="262" cy="265" r="5"/><circle cx="324" cy="272" r="5"/><circle cx="360" cy="285" r="5"/>
+  </svg>
+  <div class="vig"></div>
+  <div id="pill" class="pill amber">
+    <div class="mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8l-1 7H9z" fill="#fff3cf"/><path d="M7 9l5-5 5 5M12 16v6M9 22h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <b>ily</b>
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="shackle" d="M8 11V8a4 4 0 0 1 7.5-1.9"/></svg>
+  </div>
+  <div class="skip">Tap to skip</div>
+  <div class="info" aria-live="polite">
+    <div class="k" id="k">Unsecured connection</div>
+    <div id="place">&nbsp;</div>
+    <div id="sub">&nbsp;</div>
+    <div class="row">
+      <div id="cipher"></div>
+      <div id="go">Tap to enter <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></div>
+    </div>
+    <p id="note">Your city is read on this device and never leaves it.</p>
+  </div>
+</div>
+
+<audio id="song" loop preload="auto" src="song.m4a"></audio>
+<script src="app.js"></script>
+</body>
+</html>
